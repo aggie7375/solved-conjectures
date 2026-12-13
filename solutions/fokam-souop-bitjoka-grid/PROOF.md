@@ -1,6 +1,6 @@
 # Resolution of the Fokam Souop–Bitjoka Grid Conjecture (Problem 6)
 
-**Status: PROVED AND LEAN VERIFIED**
+[Overview](README.md) · [Verification](VERIFICATION.md) · [Formal proof](lean/GridConjecture.lean)
 
 ---
 
@@ -17,7 +17,7 @@ Our proof combines four self-contained ingredients:
 3. **Affine lattice packing lower bound**: any affine induced embedding of $P_r \square P_r$ into $\mathrm{Cay}(\Gamma, \{\pm a, \pm b\})$ has kernel $L = \ker((x, y) \mapsto xa + yb) \subset \mathbb{Z}^2$ avoiding $B_r \setminus \{(0, 0)\} = [-r, r]^2 \setminus \{(0, 0), (\pm r, \pm r)\}$. The packing set $K_r = ([0, r-1] \times [0, r]) \cup (\{r\} \times [1, r-1])$ has cardinality $r^2 + 2r - 1$ and satisfies $K_r - K_r \subseteq B_r$, forcing $|\Gamma| \ge r^2 + 2r - 1$. Equality $|\Gamma| = r^2 + 2r - 1$ forces both $(r, r)$ and $(r, -r)$ into $L$, whence $|\Gamma| \mid \det\begin{pmatrix} r & r \\ r & -r \end{pmatrix} = 2r^2$, contradicting $(r^2 + 2r - 1) \nmid 2r^2$ for all $r \ge 3$.
 4. **Elimination of the finite higher-degree exceptions**: any finite abelian group of order $2p$ ($p$ odd prime) is isomorphic to $\mathbb{Z}_{2p}$. For $(r, N, d) = (5, 34, 5)$, Erdős–Kelly tightness forces the 9-vertex complement $W = \mathbb{Z}_{34} \setminus f(V)$ to be independent, leaving exactly 16 directed $17$-edges in $P_5 \square P_5$; when $17 \notin S_4 + S_4 + S_4$ (104 of 120 connection sets), every $1 \times 1$ square propagates $17$-edge status across all 5 rows or columns, forcing $10 \mid 16$, contradiction. The remaining 16 sets on $\mathbb{Z}_{34}$ and all $15 + 20 = 35$ degree-5/6 sets on $\mathbb{Z}_{14}$ fail a single-wheel local empty-corner test around $(1, 1)$.
 
-The entire proof, including the Proposition 4.4 upper bound and the universal lower bound over all genuine finite abelian groups for all $r \ge 3$, is formally verified in Lean 4 (`GridConjecture.lean`) against Mathlib4 (`v4.36.0`) with zero `sorry`, zero custom axioms, and zero `native_decide` (`#print axioms` reports only `[propext, Classical.choice, Quot.sound]`).
+The entire proof, including the Proposition 4.4 upper bound and the universal lower bound over all genuine finite abelian groups for all $r \ge 3$, is formally verified in Lean 4 ([`GridConjecture.lean`](lean/GridConjecture.lean)) against Mathlib4 (`v4.36.0`) with zero `sorry`, zero custom axioms, and zero `native_decide` (`#print axioms` reports only `[propext, Classical.choice, Quot.sound]`).
 
 ---
 
@@ -77,14 +77,14 @@ $$D_E = \{f(v) - f(u) : u \sim_{G_r} v\}, \qquad D_N = \{f(v) - f(u) : u \ne v,\
 ## 6. Discovery Methodology
 
 Following the counterexample-first research protocol:
-1. **Independent verification & regression baseline (`verify.py`)**: Reproduced Proposition 4.4 for $r = 3, \dots, 20$ on all $\binom{r^2}{2}$ unordered vertex pairs and validated 6 adversarial mutations (duplicate label, $0 \in S$, broken inverse closure, diagonal false edge, $N = 34$ modular wraparound, single-vertex perturbation).
+1. **Independent verification & regression baseline ([`verify.py`](checks/verify.py))**: Reproduced Proposition 4.4 for $r = 3, \dots, 20$ on all $\binom{r^2}{2}$ unordered vertex pairs and validated 6 adversarial mutations (duplicate label, $0 \in S$, broken inverse closure, diagonal false edge, $N = 34$ modular wraparound, single-vertex perturbation).
 2. **Erdős–Kelly degree filter**: Established both symbolically and by exact check ($r \le 200$) that $d = 4$ is forced for all $r \ge 3$ and $N < r(r+2)$ except $(3, 14, 5)$, $(3, 14, 6)$, and $(5, 34, 5)$.
-3. **Strategy A (HNF affine lattice search, `search.py`)**: Enumerated all 2D sublattices in Hermite Normal Form for $3 \le r \le 10$ and $r^2 + r \le N \le r^2 + 2r$. Found **zero** admissible lattices below $r(r+2)$ and exactly 2 at $N = r(r+2)$ for every $r \in [3, 10]$. Analysis of why the near-miss order $r^2 + 2r - 1$ always fails yielded the explicit packing set $K_r$ and the divisibility obstruction $(r^2 + 2r - 1) \nmid 2r^2$.
-4. **Strategy B (Exhaustive CaDiCaL SAT searches, `search.py`)**:
+3. **Strategy A (HNF affine lattice search, [`search.py`](checks/search.py))**: Enumerated all 2D sublattices in Hermite Normal Form for $3 \le r \le 10$ and $r^2 + r \le N \le r^2 + 2r$. Found **zero** admissible lattices below $r(r+2)$ and exactly 2 at $N = r(r+2)$ for every $r \in [3, 10]$. Analysis of why the near-miss order $r^2 + 2r - 1$ always fails yielded the explicit packing set $K_r$ and the divisibility obstruction $(r^2 + 2r - 1) \nmid 2r^2$.
+4. **Strategy B (Exhaustive CaDiCaL SAT searches, [`search.py`](checks/search.py))**:
    - Reproduced $r = 3$: $N = 12, 13, 14$ UNSAT across all 4 abelian groups; $\mathbb{Z}_{15}$ SAT.
    - Exhaustively solved all 120 degree-5 connection sets on $\mathbb{Z}_{34}$ for $r = 5$: **120/120 UNSAT**. Inspecting the 16 $\mathrm{Aut}(\mathbb{Z}_{34})$-orbits uncovered the $E_{17}$ band-parity obstruction ($5 \nmid 8$) covering 14 orbits (104 sets) and the $P_3 \square P_3$ local wheel obstruction covering the remaining 2 orbits (16 sets).
    - Exhaustively solved all 11 abelian groups of orders $30 \le N \le 34$ for $r = 5, d = 4$ (35,211 connection sets; 597 triangle-free generating SAT instances): **597/597 UNSAT**.
-5. **Transition to general proof & Lean 4 formalization**: The absence of any counterexample at $r = 5$ and the sharp algebraic mechanisms revealed by the affine search and $\mathbb{Z}_{34}$ diagnosis motivated the general degree-4 wheel-rigidity proof, which we verified completely in Lean 4 (`GridConjecture.lean`).
+5. **Transition to general proof & Lean 4 formalization**: The absence of any counterexample at $r = 5$ and the sharp algebraic mechanisms revealed by the affine search and $\mathbb{Z}_{34}$ diagnosis motivated the general degree-4 wheel-rigidity proof, which we verified completely in Lean 4 ([`GridConjecture.lean`](lean/GridConjecture.lean)).
 
 ---
 
@@ -221,100 +221,24 @@ By the above, $\Gamma \cong \mathbb{Z}_{34}$. Since $17$ is the unique involutio
   - Exactly one edge of the square cannot carry $17$, because the other three lie in $S_4$, which would express $17$ as a sum of three elements of $S_4$, contradicting $17 \notin S_4 + S_4 + S_4$.
   Hence in every $1 \times 1$ square, $d_T = 17 \iff d_B = 17$ and $d_L = 17 \iff d_R = 17$. Propagating across all 5 rows and all 5 columns, every column-gap either contributes $0$ or $2 \cdot 5 = 10$ horizontal directed $17$-edges, and every row-gap contributes $0$ or $10$ vertical directed $17$-edges. Thus $10 \mid |E_{17}| = 16$, contradiction.
 - **Subcase A2 ($17 \in S_4 + S_4 + S_4$, 16 of 120 sets)**:
-  All 16 pairs $(a, b)$ fail the local wheel empty-corner test around $(1, 1)$ (there is no independent 4-tuple $(d_0, d_1, d_2, d_3)$ of distinct elements of $S$ for which all 4 corner slots $\{d_k + t : t \in S\} \setminus (\{0\} \cup S)$ contain a vertex adjacent to $d_{k+1}$ and non-adjacent to $d_{k+2}, d_{k+3}$). Verified by pure Lean 4 kernel reduction (`checkZ34d5_spec`, zero extra axioms) and independently in `verify.py`.
+  All 16 pairs $(a, b)$ fail the local wheel empty-corner test around $(1, 1)$ (there is no independent 4-tuple $(d_0, d_1, d_2, d_3)$ of distinct elements of $S$ for which all 4 corner slots $\{d_k + t : t \in S\} \setminus (\{0\} \cup S)$ contain a vertex adjacent to $d_{k+1}$ and non-adjacent to $d_{k+2}, d_{k+3}$). Verified by pure Lean 4 kernel reduction (`checkZ34d5_spec`, zero extra axioms) and independently in [`verify.py`](checks/verify.py).
 
 **Exception B: $(r, N, d) \in \{(3, 14, 5), (3, 14, 6)\}$.**
-Here $\Gamma \cong \mathbb{Z}_{14}$, which has unique involution $7$ and $6$ non-involution inverse pairs $\{a, 14-a\}$ ($1 \le a \le 6$), yielding $\binom{6}{2} = 15$ connection sets of size $5$ and $\binom{6}{3} = 20$ connection sets of size $6$. Every one of these 35 connection sets fails the exact same local wheel empty-corner test around $(1, 1)$, verified by pure Lean 4 kernel reduction (`checkZ14d5_spec`, `checkZ14d6_spec`, zero extra axioms) and independently in `verify.py`.
+Here $\Gamma \cong \mathbb{Z}_{14}$, which has unique involution $7$ and $6$ non-involution inverse pairs $\{a, 14-a\}$ ($1 \le a \le 6$), yielding $\binom{6}{2} = 15$ connection sets of size $5$ and $\binom{6}{3} = 20$ connection sets of size $6$. Every one of these 35 connection sets fails the exact same local wheel empty-corner test around $(1, 1)$, verified by pure Lean 4 kernel reduction (`checkZ14d5_spec`, `checkZ14d6_spec`, zero extra axioms) and independently in [`verify.py`](checks/verify.py).
 
 Combining Steps 1–7 with Proposition 4.4 completes the proof of $\eta(P_r \square P_r) = r(r+2)$ for all $r \ge 3$. $\blacksquare$
 
 ---
 
-## 8. Complete Mathematical Verification
+## 8. Scope and verification
 
-Every step of the proof was independently verified at two levels:
-1. **Formal machine verification in Lean 4** (`GridConjecture.lean`, 3,445 lines, Mathlib4 `v4.36.0`): compiles with exit code 0, zero warnings, zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms.
-2. **Independent Python stdlib verifier** (`verify.py`), **parallel CaDiCaL SAT suite** (`search.py`), and **32-vCPU scaling benchmark** (`benchmark_cpu.py`):
-   - Verified Proposition 4.4 witnesses for $r = 3, \dots, 20$ on every unordered vertex pair.
-   - Confirmed 6 adversarial mutations are rejected.
-   - Verified the Erdős–Kelly classification for $3 \le r \le 200$.
-   - Exhaustively verified all 93 connection sets across all abelian groups of orders $12, 13, 14$ for $r = 3$, all 120 degree-5 sets on $\mathbb{Z}_{34}$ for $r = 5$, all 35,211 degree-4 sets across all 11 abelian groups of orders $30 \le N \le 34$ for $r = 5$ (597 triangle-free generating SAT instances, 100% UNSAT), and all 1,267 triangle-free generating degree-4 SAT instances across all 8 abelian groups of orders $42 \le N \le 47$ for $r = 6$ (100% UNSAT, 0 timeouts).
-   - Verified the packing set $K_r$ and $(r^2 + 2r - 1) \nmid 2r^2$ for $3 \le r \le 100$.
-   - Measured scaling of the 1,984-instance SAT workload ($r = 5$ and $r = 6$) on a dedicated 32-vCPU / 119.19 GiB RAM node (`cpu-32c128g`) at 4, 16, and 32 workers with fresh persistent checkpoints: `43.11 s` (4w, `289.7 MiB` agg. RSS), `13.94 s` (16w, `996.5 MiB`), and `10.94 s` (32w, `1,923.3 MiB`, `181.4 jobs/s`, 3.94× speedup vs 4w, 90.0% logical-core utilization; 0 timeouts, 1,984/1,984 UNSAT).
+The theorem covers square grids of side length at least three in finite abelian Cayley graphs. It makes no assertion about rectangular grids of unequal side lengths, higher-dimensional grids or non-abelian groups.
+
+The [verification record](VERIFICATION.md) gives the formal statement, the correspondence audit, finite checks and reproduction commands.
 
 ---
 
-## 9. Lean Formalization and Statement Correspondence
-
-In `GridConjecture.lean`, we formalize Problem 6 directly without weakening any quantifier:
-
-```lean
-def GridAdj (r : ℕ) (u v : Fin r × Fin r) : Prop :=
-  Int.natAbs ((u.1.val : ℤ) - (v.1.val : ℤ)) + Int.natAbs ((u.2.val : ℤ) - (v.2.val : ℤ)) = 1
-
-def IsConnectionSet {Γ : Type*} [AddCommGroup Γ] (S : Finset Γ) : Prop :=
-  (0 : Γ) ∉ S ∧ ∀ s ∈ S, -s ∈ S
-
-def IsInducedCayleyEmbedding {Γ : Type*} [AddCommGroup Γ]
-    (r : ℕ) (S : Finset Γ) (f : Fin r × Fin r → Γ) : Prop :=
-  IsConnectionSet S ∧ Function.Injective f ∧
-    ∀ u v : Fin r × Fin r, GridAdj r u v ↔ f v - f u ∈ S
-
-def HasAbelianCayleyHost (r N : ℕ) : Prop :=
-  ∃ (Γ : Type) (_ : AddCommGroup Γ) (_ : Fintype Γ),
-    Fintype.card Γ = N ∧
-    ∃ (S : Finset Γ) (f : Fin r × Fin r → Γ), IsInducedCayleyEmbedding r S f
-
-theorem fokam_souop_bitjoka_grid_conjecture (r : ℕ) (hr : 3 ≤ r) :
-    HasAbelianCayleyHost r (r * (r + 2)) ∧ ∀ N < r * (r + 2), ¬HasAbelianCayleyHost r N
-```
-
-### Exact Correspondence Audit
-- **Grid vertices**: `Fin r × Fin r` has cardinality $r^2$, representing $\{0, \dots, r-1\} \times \{0, \dots, r-1\}$ with no off-by-one discrepancy.
-- **Grid adjacency**: Uses `Int.natAbs ((u.1.val : ℤ) - (v.1.val : ℤ)) + ... = 1` (exact integer subtraction, never truncated natural subtraction).
-- **Host group quantification**: Quantifies over ALL finite additive commutative groups `Γ : Type` with `[AddCommGroup Γ] [Fintype Γ]` and `Fintype.card Γ = N`, with no restriction to cyclic groups or affine embeddings.
-- **Connection set**: Explicitly requires `0 ∉ S` and `∀ s ∈ S, -s ∈ S`.
-- **Induced embedding**: Explicitly requires `Function.Injective f` and the full biconditional `GridAdj r u v ↔ f v - f u ∈ S` for all `u, v : Fin r × Fin r`.
-- **Kernel-checked finite exception checks**: `checkZ14d5_spec`, `checkZ14d6_spec`, and `checkZ34d5_spec` are proved using pure kernel `decide` (not `native_decide`), paired with the soundness proof `hasValidWheelNat_of_embedding`.
-- **Axiom check**: `#print axioms GridConjecture.fokam_souop_bitjoka_grid_conjecture` outputs strictly `[propext, Classical.choice, Quot.sound]`.
-
----
-
-## 10. Reproduction Instructions
-
-1. **Independent Python verification (stdlib only, < 1 s)**:
-   ```bash
-   python3 verify.py
-   ```
-2. **Computational search & parallel SAT suite (requires `python-sat`)**:
-   ```bash
-   python3 search.py --workers 4
-   ```
-3. **Multi-core SAT scaling benchmark (requires `python-sat`)**:
-   ```bash
-   python3 benchmark_cpu.py --worker-counts 4,16,32 --out-dir benchmarks
-   ```
-4. **Lean 4 formal verification** (requires `elan` / Lean `v4.36.0` and Mathlib4 cache):
-   ```bash
-   lake exe cache get
-   lake env lean GridConjecture.lean
-   ```
-   Expected final output line:
-   ```
-   'GridConjecture.fokam_souop_bitjoka_grid_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
-   ```
-
----
-
-## 11. Limitations
-
-- **Scope**: Our theorem resolves $\eta(P_r \square P_r) = r(r+2)$ for all square grids with $r \ge 3$ (the exact scope of Problem 6). Rectangular grids $P_r \square P_s$ ($r \ne s$), higher-dimensional grids $P_r^{\square k}$ ($k \ge 3$), and non-abelian Cayley hosts are outside the statement of Problem 6 and remain open for future study.
-- **Computational check inside Lean**: The three finite local-wheel checks (`checkZ14d5_spec` on 15 sets, `checkZ14d6_spec` on 20 sets, and `checkZ34d5_spec` on 16 sets) are discharged by pure Lean 4 kernel reduction (`by decide`), which adds zero axioms outside Lean's kernel, rather than by hand-expanded case trees.
-- **Scope of SAT benchmarks**: Exhaustive SAT verification and the 32-vCPU scaling benchmark (`benchmark_cpu.py`) were intentionally bounded to the 1,984 instances covering $r = 5$ and $r = 6$ (total active compute `68.02 s` $\approx \$0.0276$ at `$1.46/hr`, zero additional credits purchased), because the universal theorem for all $r \ge 3$ is already established analytically and formally verified in Lean 4. Full telemetry is recorded in `SEARCH_LOG.md`, `VERIFICATION_LOG.txt`, and `benchmarks/benchmark_results.json`.
-
----
-
-## 12. References
+## 9. References
 
 1. R. Fokam Souop and L. Bitjoka, *"Minimum abelian Cayley hosts: complete multipartite graphs, double stars, and a lower bound for the tree problem of Babai and Sós"*, arXiv:2611.38607v1, November 28, 2026. https://arxiv.org/abs/2611.38607
 2. R. Fokam Souop and L. Bitjoka, companion paper, arXiv:2611.38617v1, November 28, 2026. https://arxiv.org/abs/2611.38617

@@ -10,7 +10,6 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SOLUTIONS = ROOT / "solutions"
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
-GRID = "fokam-souop-bitjoka-grid"
 FIELDS = {
     "title",
     "field",
@@ -91,11 +90,10 @@ def artifact(path, folder):
         f"Invalid file path in {folder.name}",
     )
     file = ROOT / path
-    allowed = ROOT if folder.name == GRID else folder
     require(
         not Path(path).is_absolute()
         and ".." not in Path(path).parts
-        and file.resolve().is_relative_to(allowed)
+        and file.resolve().is_relative_to(folder)
         and file.is_file()
         and file.stat().st_size > 0,
         f"Missing, empty or misplaced file {path}",
@@ -114,6 +112,7 @@ def render():
         check_slug(folder.name)
         require(not folder.is_symlink(), f"Linked directory {folder}")
         record = folder / "result.json"
+        require(not record.is_symlink(), f"Linked metadata file {record}")
         data = json.loads(record.read_text(encoding="utf-8"))
         require(
             isinstance(data, dict) and set(data) == FIELDS, f"Bad fields in {record}"
@@ -142,12 +141,22 @@ def render():
         key = (data["source"].rstrip("/"), " ".join(data["locator"].casefold().split()))
         require(key not in seen, f"Duplicate source and locator in {record}")
         seen.add(key)
-        page = f"solutions/{folder.name}/README.md"
+        base = f"solutions/{folder.name}"
+        page = f"{base}/README.md"
+        require(
+            data["proof"] == f"{base}/PROOF.md"
+            and data["verification"] == f"{base}/VERIFICATION.md",
+            f"Use PROOF.md and VERIFICATION.md inside {base}",
+        )
         for path in (page, data["proof"], data["verification"]):
             artifact(path, folder)
         if data["lean"] is not None:
             artifact(data["lean"], folder)
-            require(data["lean"].endswith(".lean"), f"Bad Lean path in {record}")
+            require(
+                data["lean"].startswith(f"{base}/lean/")
+                and data["lean"].endswith(".lean"),
+                f"Expected a .lean file inside {base}/lean/",
+            )
         entries.append(dict(data, page=page))
     require(entries, "No solutions found")
     lines = [

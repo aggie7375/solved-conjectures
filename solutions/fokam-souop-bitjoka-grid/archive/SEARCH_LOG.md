@@ -1,12 +1,14 @@
 # Search Log: Fokam Souop–Bitjoka Grid Conjecture (Problem 6)
 
+For current paths and commands see the [verification guide](../VERIFICATION.md). Commands below reflect the original run.
+
 This log documents all computational searches, algebraic checks, exact SAT runs, solver versions, timings, and outcomes executed during the investigation of Problem 6 of Rigobert Fokam Souop and Laurent Bitjoka, *"Minimum abelian Cayley hosts: complete multipartite graphs, double stars, and a lower bound for the tree problem of Babai and Sós"* (arXiv:2611.38607v1, November 28, 2026).
 
 ## Environment and Software
 
 - **Primary workspace hardware**: 4-vCPU Linux workspace, 15.61 GiB RAM (CPU-only; no GPU required).
-- **Dedicated scaling benchmark node**: `cpu-32c128g` (`d9ecddaa08b141cda26eff284c83b2d4`), 32 logical CPUs, 119.19 GiB RAM (128 GB nominal), `$1.46/hr`.
-- **Python**: Python 3 (`/opt/userenv/.venv/bin/python3`).
+- **Dedicated scaling benchmark node**: `cpu-32c128g`, 32 logical CPUs, 119.19 GiB RAM (128 GB nominal).
+- **Python**: Python 3.
 - **SAT solver**: CaDiCaL 1.9.5 (`pysat.solvers.Cadical195`) via `python-sat`, with Sinz sequential-counter cardinality encoding (`pysat.card.EncType.seqcounter`).
 - **Lean formalization environment**: `elan 4.5.0`, Lean `leanprover/lean4:v4.36.0`, Mathlib4 `v4.36.0` (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`).
 
@@ -97,7 +99,7 @@ Independent computational sanity check of the structural $d = 4$ rigidity proof 
   - Strategy B2 ($r=5, N=34, d=5$, 120 instances): `2.67s` wall (vs `6.06s` serial) — 120/120 UNSAT, 0 timeouts.
   - Strategy B3 ($r=5, N=30\text{--}34, d=4$, 597 instances across all 11 abelian groups): `8.52s` wall (vs `25.32s` serial) — 597/597 UNSAT, 0 timeouts.
   - Combined benchmark: `11.33s` wall clock, `40.63s` total CPU time (`3.6×` speedup on 4 vCPUs), `60.9 MiB` peak RSS.
-- **Dedicated 32-vCPU / 128 GB compute node (`cpu-32c128g`, `d9ecddaa08b141cda26eff284c83b2d4`, 32 logical CPUs, 119.19 GiB RAM, `$1.46/hr`)**:
+- **Dedicated 32-vCPU / 128 GB compute node (`cpu-32c128g`, 32 logical CPUs, 119.19 GiB RAM)**:
   Executed `python3 benchmark_cpu.py --worker-counts 4,16,32 --out-dir benchmarks` on an identical 1,984-instance representative workload (all 717 $r = 5$ instances [$N = 30\text{--}34, d = 4$ + $\mathbb{Z}_{34}, d = 5$] plus all 1,267 $r = 6$ instances [$N = 42\text{--}47$, all 8 abelian groups, $d = 4$ triangle-free generating]) with fresh persistent checkpoint directories (`benchmarks/ckpt_w4/`, `benchmarks/ckpt_w16/`, `benchmarks/ckpt_w32/`):
 
   | Workers | Total Jobs | UNSAT | SAT | TIMEOUT / INCOMPLETE | Wall Time (s) | Total CPU (s) | Effective Cores | Worker CPU Util (%) | Aggregate Peak RSS (MiB) | Throughput (jobs/s) | Speedup vs 4w |
@@ -107,7 +109,6 @@ Independent computational sanity check of the structural $d = 4$ rigidity proof 
   | 32 | 1,984 | 1,984 | 0 | 0 / 0 | 10.94 | 315.08 | 28.81 | 90.0% | 1,923.3 | 181.4 | 3.94× |
 
   - **Hardware scaling diagnosis & recommendation**: Per-instance CPU time rises modestly from 16 to 32 workers (211.48 s → 315.08 s) due to SMT/hyperthreading on 16 physical / 32 logical cores, yet **32 workers** delivers the fastest wall-clock time (**10.94 s**, **181.4 jobs/s**, 27% faster than 16 workers and 3.94× faster than 4 workers) while consuming only **1.88 GiB (1.6%)** of the 119.19 GiB available RAM (~60 MiB/worker). **Recommended worker count on `cpu-32c128g`: 32 workers** for minimum wall-clock time (or 16 workers if optimizing per-core CPU efficiency at 94.8% on heavier per-worker memory loads).
-  - **Compute spend**: Total benchmark wall time was **68.02 s** (**$0.0276** active compute at `$1.46/hr`, <$0.40 total including automatic idle-out; covered by existing promotional/weekly compute budget with zero additional credits purchased). All 1,267 $r = 6, N \in [42, 47]$ degree-4 generating triangle-free instances were also exhaustively confirmed 100% UNSAT.
 
 ## Outcome
 

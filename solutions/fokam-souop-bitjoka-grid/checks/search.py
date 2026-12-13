@@ -515,7 +515,9 @@ def main():
     wall = time.perf_counter() - t_start
     ru_self = resource.getrusage(resource.RUSAGE_SELF)
     ru_child = resource.getrusage(resource.RUSAGE_CHILDREN)
-    peak_mb = max(ru_self.ru_maxrss, ru_child.ru_maxrss) / 1024.0
+    # macOS reports bytes, Linux reports KiB.
+    rss_units_per_mib = 1024**2 if sys.platform == "darwin" else 1024
+    peak_mb = max(ru_self.ru_maxrss, ru_child.ru_maxrss) / rss_units_per_mib
     cpu_s = ru_self.ru_utime + ru_self.ru_stime + ru_child.ru_utime + ru_child.ru_stime
     print(f"\nBenchmark: wall={wall:.2f}s, total_cpu={cpu_s:.2f}s, peak_rss={peak_mb:.1f} MiB")
     print("ALL COMPUTATIONAL SEARCHES COMPLETED WITH ZERO COUNTEREXAMPLES AND ZERO TIMEOUTS.")

@@ -1,13 +1,11 @@
 {
   "host": {
-    "hostname": "qualia-sandbox",
     "logical_cpus": 32,
     "ram_gib": 119.19
   },
   "workload_size": 1984,
   "smoke": false,
   "total_benchmark_wall_s": 68.023,
-  "estimated_node_cost_usd_at_1_46_hr": 0.0276,
   "recommended_workers": 32,
   "runs": [
     {

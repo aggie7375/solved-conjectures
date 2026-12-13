@@ -7,7 +7,7 @@ Uses ONLY the Python standard library. Independently verifies:
 2. Adversarial mutation tests confirming the verifier rejects invalid certificates
    (duplicate labels, missing nonedge check, broken inverse closure, zero in S,
    diagonal confusion, off-by-one coordinates).
-3. Exact arithmetic verification of the Erdős-Kelly degree restrictions for r = 3..1000.
+3. Exact arithmetic verification of the Erdős-Kelly degree restrictions for r = 3..200.
 4. Exhaustive exact-arithmetic verification of the finite exceptional cases:
    - r = 3, N in {12, 13, 14} (all abelian groups and all allowed degrees)
    - r = 5, N = 34, d = 5 (all 120 degree-5 connection sets on Z_34 via the

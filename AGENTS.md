@@ -1,6 +1,6 @@
 # Publishing a solved conjecture
 
-This is the public **Solved Conjectures** collection at [aggie7375/fokam-souop-bitjoka-grid-conjecture](https://github.com/aggie7375/fokam-souop-bitjoka-grid-conjecture). Use the current default branch. Run commands below from the collection root with Python 3.10 or later. The catalog tool uses only the standard library.
+This is the public **Solved Conjectures** collection at [aggie7375/solved-conjectures](https://github.com/aggie7375/solved-conjectures). Use the current default branch. Run commands below from the collection root with Python 3.10 or later. The catalog tool uses only the standard library.
 
 ## When the user asks to push a solution here
 
@@ -18,7 +18,18 @@ Choose a stable lowercase slug such as `author-topic-problem-4`. Use a separate 
 python3 scripts/catalog.py --new author-topic-problem-4
 ```
 
-Replace every placeholder in `solutions/<slug>/`.
+Use the [grid solution](solutions/fokam-souop-bitjoka-grid/README.md) as an example. The command creates the four required files below. Fill in the placeholders, then add only the supporting directories this result needs. Keep the repository root for the catalog, publishing instructions and shared tooling.
+
+```text
+solutions/<slug>/
+├── README.md
+├── PROOF.md
+├── VERIFICATION.md
+├── result.json
+├── lean/       (optional)
+├── checks/     (optional)
+└── archive/    (optional)
+```
 
 | File | What to include |
 |---|---|
@@ -27,9 +38,13 @@ Replace every placeholder in `solutions/<slug>/`.
 | `VERIFICATION.md` | Scope of each check, reviewer or tool, versions, working directory, commands, observed results and limitations. Report only checks that actually ran. |
 | `result.json` | Catalog metadata. Use the date first added to this collection in YYYY-MM-DD format, a stable HTTPS source URL, a precise locator, a field, a one-sentence summary and exactly `Proved` or `Disproved`. Use repository-relative paths for proof, verification and optional Lean source. Leave `lean` as JSON `null` when absent. |
 
-Keep code, certificates, small reproducible data and pinned dependency files inside the entry. Use a local `lean/` project for a Lean proof. Link the main theorem, compare its type to the published question, compile with the pinned toolchain and audit its axioms. Disclose any assumptions or incomplete checks. Distinguish finite tests from a universal argument and formal verification from independent peer review.
+In `result.json`, set `proof` to `solutions/<slug>/PROOF.md` and `verification` to `solutions/<slug>/VERIFICATION.md`. Use the actual slug. Keep the source and locator stable across corrections. Match the metadata to the published statement.
 
-The [grid entry](solutions/fokam-souop-bitjoka-grid/README.md) predates the catalog. Its original files, Lake project and verification workflow stay at the root for compatibility. New entries must keep their dependencies separate. The root `python3 verify.py` and `lake env lean GridConjecture.lean` check only that result.
+- **lean/** — Include the theorem, Lean toolchain, Lake configuration and dependency manifest. Point `lean` at the main file, such as `solutions/<slug>/lean/Main.lean`. Compare the theorem type with the published question, compile with the pinned toolchain and audit the axioms. Exclude downloaded packages and build outputs.
+- **checks/** — Keep independent verifiers, small reproducible inputs, search scripts and optional benchmarks together. Document dependencies and commands in `VERIFICATION.md`, starting from the solution directory. Keep runs local and preserve previous outputs.
+- **archive/** — Retain relevant historical search notes, verification logs and certificates. Remove private identifiers and machine-specific paths. Separate historical results from any new checks. Exclude caches, temporary checkpoints and personal account telemetry.
+
+Distinguish finite checks from a universal argument and formal verification from independent review. The [shared workflow](.github/workflows/verify.yml) validates the catalog and verifies the grid result. Run each new solution's own checks before publishing. If you add CI for a new solution, scope its working directory and dependencies to that entry.
 
 ## Validate and publish
 

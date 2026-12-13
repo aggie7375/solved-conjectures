@@ -12,18 +12,15 @@ Measures:
 - Effective cores utilized (total_cpu_s / wall_s) and per-worker CPU utilization (%)
 - Aggregate peak RSS across the entire process tree (MiB, sampled from /proc)
 - Exact counts of UNSAT, SAT, TIMEOUT, and INCOMPLETE jobs
-- Persistent checkpoint verification and instant-resume validation
+- Checkpoint completeness verification
 """
 
 import argparse
-import asyncio
 import concurrent.futures
 import itertools
 import json
 import os
 import resource
-import shutil
-import socket
 import threading
 import time
 from pathlib import Path
@@ -142,9 +139,7 @@ def _get_total_cpu_s():
 def run_single_config(jobs, workers, ckpt_dir, chunksize=4):
     """Run full workload with fresh checkpoint directory and full resource telemetry."""
     ckpt_dir = Path(ckpt_dir)
-    if ckpt_dir.exists():
-        shutil.rmtree(ckpt_dir)
-    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_dir.mkdir(parents=True, exist_ok=False)
     ckpt_file = ckpt_dir / "checkpoint.jsonl"
     witness_dir = ckpt_dir / "witnesses"
 
@@ -220,19 +215,6 @@ def run_single_config(jobs, workers, ckpt_dir, chunksize=4):
     return rec
 
 
-async def _write_qualia_table(records):
-    try:
-        import qualia
-        tbl = qualia.table("cpu_scaling_benchmark")
-        row_ids = [f"w{r['workers']}" for r in records]
-        receipt = await tbl.write(records, row_ids=row_ids)
-        print("Qualia table receipt:", receipt)
-        return receipt
-    except Exception as exc:
-        print(f"Note: qualia table write skipped ({exc})")
-        return None
-
-
 def main():
     parser = argparse.ArgumentParser(description="Benchmark parallel SAT scaling.")
     parser.add_argument("--worker-counts", type=str, default="4,16,32",
@@ -247,14 +229,15 @@ def main():
 
     worker_counts = [int(x.strip()) for x in args.worker_counts.split(",") if x.strip()]
     out_dir = Path(args.out_dir)
+    if out_dir.exists() and any(out_dir.iterdir()):
+        parser.error("Choose an empty --out-dir to preserve previous results.")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     host_info = {
-        "hostname": socket.gethostname(),
         "logical_cpus": os.cpu_count(),
         "ram_gib": _mem_total_gib(),
     }
-    print(f"Host: {host_info['hostname']} | CPUs: {host_info['logical_cpus']} | RAM: {host_info['ram_gib']} GiB")
+    print(f"CPUs: {host_info['logical_cpus']} | RAM: {host_info['ram_gib']} GiB")
 
     t_build = time.perf_counter()
     jobs = build_representative_workload(timeout_s=args.timeout, smoke=args.smoke)
@@ -280,26 +263,21 @@ def main():
     for rec in records:
         rec["speedup_vs_first"] = round(base_wall / rec["wall_s"], 2) if rec["wall_s"] > 0 else 0.0
 
-    # Pick recommended worker count: highest throughput (lowest wall_s) while keeping peak RSS < 50% RAM
+    # Pick recommended worker count: highest throughput (lowest wall_s)
     best = min(records, key=lambda r: r["wall_s"])
     summary = {
         "host": host_info,
         "workload_size": len(jobs),
         "smoke": args.smoke,
         "total_benchmark_wall_s": round(total_wall, 3),
-        "estimated_node_cost_usd_at_1_46_hr": round(total_wall * 1.46 / 3600.0, 4),
         "recommended_workers": best["workers"],
         "runs": records,
     }
     res_path = out_dir / "benchmark_results.json"
     with open(res_path, "w") as fh:
         json.dump(summary, fh, indent=2)
-    print(f"\nSaved {res_path} | total_wall={total_wall:.2f}s | est_compute_usd=${summary['estimated_node_cost_usd_at_1_46_hr']:.4f}")
+    print(f"\nSaved {res_path} | total_wall={total_wall:.2f}s")
     print(f"Recommended worker count: {best['workers']} ({best['jobs_per_sec']:.1f} jobs/s, {best['speedup_vs_first']:.2f}x vs w={records[0]['workers']})")
-
-    if not args.smoke:
-        asyncio.run(_write_qualia_table(records))
-
 
 if __name__ == "__main__":
     main()
