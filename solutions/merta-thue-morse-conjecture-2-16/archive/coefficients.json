@@ -1,0 +1,298 @@
+[
+  {
+    "p": 2,
+    "max_m": 2304,
+    "nonzero_C": 94,
+    "forbidden_triples": 1228,
+    "longest_zero": 1364,
+    "longest_mixed": 4,
+    "longest_constant_nonzero": 4,
+    "two_digit_counterexample": [
+      3,
+      1
+    ],
+    "unshifted_counterexample": [
+      7,
+      1
+    ]
+  },
+  {
+    "p": 3,
+    "max_m": 2304,
+    "nonzero_C": 569,
+    "forbidden_triples": 301,
+    "longest_zero": 546,
+    "longest_mixed": 7,
+    "longest_constant_nonzero": 4,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": [
+      53,
+      2
+    ]
+  },
+  {
+    "p": 5,
+    "max_m": 2304,
+    "nonzero_C": 796,
+    "forbidden_triples": 30,
+    "longest_zero": 117,
+    "longest_mixed": 4,
+    "longest_constant_nonzero": 4,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": [
+      124,
+      3
+    ]
+  },
+  {
+    "p": 7,
+    "max_m": 2304,
+    "nonzero_C": 731,
+    "forbidden_triples": 6,
+    "longest_zero": 215,
+    "longest_mixed": 5,
+    "longest_constant_nonzero": 4,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": [
+      342,
+      3
+    ]
+  },
+  {
+    "p": 11,
+    "max_m": 2304,
+    "nonzero_C": 877,
+    "forbidden_triples": 1,
+    "longest_zero": 114,
+    "longest_mixed": 7,
+    "longest_constant_nonzero": 4,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": [
+      1330,
+      3
+    ]
+  },
+  {
+    "p": 13,
+    "max_m": 2304,
+    "nonzero_C": 797,
+    "forbidden_triples": 1,
+    "longest_zero": 161,
+    "longest_mixed": 8,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": [
+      2196,
+      3
+    ]
+  },
+  {
+    "p": 17,
+    "max_m": 256,
+    "nonzero_C": 121,
+    "forbidden_triples": 0,
+    "longest_zero": 14,
+    "longest_mixed": 10,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 19,
+    "max_m": 256,
+    "nonzero_C": 136,
+    "forbidden_triples": 0,
+    "longest_zero": 12,
+    "longest_mixed": 11,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 23,
+    "max_m": 256,
+    "nonzero_C": 143,
+    "forbidden_triples": 0,
+    "longest_zero": 10,
+    "longest_mixed": 13,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 29,
+    "max_m": 256,
+    "nonzero_C": 137,
+    "forbidden_triples": 0,
+    "longest_zero": 13,
+    "longest_mixed": 16,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 31,
+    "max_m": 256,
+    "nonzero_C": 141,
+    "forbidden_triples": 0,
+    "longest_zero": 14,
+    "longest_mixed": 17,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 37,
+    "max_m": 256,
+    "nonzero_C": 135,
+    "forbidden_triples": 0,
+    "longest_zero": 17,
+    "longest_mixed": 20,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 41,
+    "max_m": 256,
+    "nonzero_C": 139,
+    "forbidden_triples": 0,
+    "longest_zero": 19,
+    "longest_mixed": 22,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 43,
+    "max_m": 256,
+    "nonzero_C": 136,
+    "forbidden_triples": 0,
+    "longest_zero": 20,
+    "longest_mixed": 23,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 47,
+    "max_m": 256,
+    "nonzero_C": 144,
+    "forbidden_triples": 0,
+    "longest_zero": 22,
+    "longest_mixed": 25,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 53,
+    "max_m": 256,
+    "nonzero_C": 136,
+    "forbidden_triples": 0,
+    "longest_zero": 25,
+    "longest_mixed": 28,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 59,
+    "max_m": 256,
+    "nonzero_C": 140,
+    "forbidden_triples": 0,
+    "longest_zero": 28,
+    "longest_mixed": 31,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 61,
+    "max_m": 256,
+    "nonzero_C": 137,
+    "forbidden_triples": 0,
+    "longest_zero": 29,
+    "longest_mixed": 32,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 67,
+    "max_m": 256,
+    "nonzero_C": 136,
+    "forbidden_triples": 0,
+    "longest_zero": 32,
+    "longest_mixed": 35,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 71,
+    "max_m": 256,
+    "nonzero_C": 144,
+    "forbidden_triples": 0,
+    "longest_zero": 34,
+    "longest_mixed": 37,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 73,
+    "max_m": 256,
+    "nonzero_C": 150,
+    "forbidden_triples": 0,
+    "longest_zero": 35,
+    "longest_mixed": 38,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 79,
+    "max_m": 256,
+    "nonzero_C": 141,
+    "forbidden_triples": 0,
+    "longest_zero": 38,
+    "longest_mixed": 41,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 83,
+    "max_m": 256,
+    "nonzero_C": 135,
+    "forbidden_triples": 0,
+    "longest_zero": 40,
+    "longest_mixed": 43,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 89,
+    "max_m": 256,
+    "nonzero_C": 136,
+    "forbidden_triples": 0,
+    "longest_zero": 43,
+    "longest_mixed": 46,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  },
+  {
+    "p": 97,
+    "max_m": 256,
+    "nonzero_C": 148,
+    "forbidden_triples": 0,
+    "longest_zero": 47,
+    "longest_mixed": 50,
+    "longest_constant_nonzero": 3,
+    "two_digit_counterexample": null,
+    "unshifted_counterexample": null
+  }
+]

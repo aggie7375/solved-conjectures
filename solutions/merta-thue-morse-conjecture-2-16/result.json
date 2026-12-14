@@ -1,0 +1,12 @@
+{
+  "title": "Merta’s Conjecture 2.16 on inverse Thue–Morse sequences",
+  "field": "Number theory",
+  "added": "2026-12-14",
+  "source": "https://arxiv.org/abs/1810.03533v3",
+  "locator": "§2.4, Conjecture 2.16",
+  "outcome": "Proved",
+  "summary": "For every prime $p$, zeros have density one and occur in arbitrarily long blocks, while nonzero runs have finite length bounded by $(p+3)/2$ when $p \\ge 5$.",
+  "proof": "solutions/merta-thue-morse-conjecture-2-16/PROOF.md",
+  "verification": "solutions/merta-thue-morse-conjecture-2-16/VERIFICATION.md",
+  "lean": "solutions/merta-thue-morse-conjecture-2-16/lean/Verification216.lean"
+}

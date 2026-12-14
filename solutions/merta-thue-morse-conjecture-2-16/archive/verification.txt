@@ -1,0 +1,81 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Build completed successfully (2379 jobs).
+Statement216.lean passed with warnings treated as errors
+Merta.lean passed with warnings treated as errors
+Residue.lean passed with warnings treated as errors
+Block.lean passed with warnings treated as errors
+Density.lean passed with warnings treated as errors
+Runs.lean passed with warnings treated as errors
+Verification216.lean passed with warnings treated as errors
+Audit216.lean passed with warnings treated as errors
+def MertaStatement216 : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    have T := PowerSeries.mk fun m => ↑((p.digits m).sum % p);
+    have isInverse := fun C =>
+      PowerSeries.constantCoeff C = 0 ∧ PowerSeries.subst C T = PowerSeries.X ∧ PowerSeries.subst T C = PowerSeries.X;
+    (∃! C, isInverse C) ∧
+      ∀ (C : PowerSeries (ZMod p)),
+        isInverse C →
+          have c := fun n => (PowerSeries.coeff n) C;
+          Filter.Tendsto (fun N => ↑{n ∈ Finset.range N | c n = 0}.card / ↑N) Filter.atTop (nhds 1) ∧
+            (∀ (L : ℕ), ∃ s, ∀ j < L, c (s + j) = 0) ∧
+              ∀ (v : ZMod p),
+                v ≠ 0 →
+                  ∃ M,
+                    (∃ s, ∀ j < M, c (s + j) = v) ∧
+                      (∀ (s L : ℕ), (∀ j < L, c (s + j) = v) → L ≤ M) ∧ (3 < p → 2 * M ≤ p + 3)
+def Merta.digit : (p : ℕ) → [hp : Fact (Nat.Prime p)] → ℕ → ZMod p :=
+fun p [Fact (Nat.Prime p)] n => ↑(p.digits n).sum
+def Merta.inverse : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => (Merta.T p).substInvOfIsUnit ⋯
+def Merta.c : (p : ℕ) → [hp : Fact (Nat.Prime p)] → ℕ → ZMod p :=
+fun p [Fact (Nat.Prime p)] m => (PowerSeries.coeff m) (Merta.inverse p)
+def Merta216.A : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => 1 + PowerSeries.X - PowerSeries.X ^ p
+def Merta216.D : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => Merta216.A p + PowerSeries.X
+def Merta216.F : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => PowerSeries.X * Merta216.A p
+def Merta216.Q : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => (Merta216.A p)⁻¹
+def Merta216.limit : ℕ → ℕ :=
+fun p => if 3 < p then (p + 3) / 2 else p ^ 3 - 1
+Merta.conjecture_2_15 (p : ℕ) [hp : Fact (Nat.Prime p)] (h3 : 3 < p) (n i : ℕ) (lo : (p + 1) / 2 ≤ i) (hi : i ≤ p - 2) :
+  Merta.c p (p * n + i) = 0
+Merta216.residue (p : ℕ) [hp : Fact (Nat.Prime p)] (m : ℕ) :
+  (PowerSeries.coeff m) (Merta.U p) = (PowerSeries.coeff m) (PowerSeries.X * Merta216.D p * Merta216.Q p ^ (m + 1))
+Merta216.forbidden (p : ℕ) [hp : Fact (Nat.Prime p)] (j a r : ℕ) (hr : r < p ^ j) :
+  (PowerSeries.coeff (p ^ (j + 3) * a + ((p ^ 3 - 1) * p ^ j + r))) (Merta.U p) = 0
+Merta216.count_bound (p : ℕ) [hp : Fact (Nat.Prime p)] (N k : ℕ) (hk : N < (p ^ 3) ^ k) :
+  Merta216.countNZ p N ≤ (p ^ 3 - 1) ^ k
+Merta216.density_zero (p : ℕ) [hp : Fact (Nat.Prime p)] :
+  Filter.Tendsto (fun N => ↑{m ∈ Finset.range N | Merta.c p m = 0}.card / ↑N) Filter.atTop (nhds 1)
+Merta216.long_zeros (p : ℕ) [hp : Fact (Nat.Prime p)] (L : ℕ) : ∃ a, ∀ j < L, Merta.c p (a + j) = 0
+Merta216.bound_nonzero (p : ℕ) [hp : Fact (Nat.Prime p)] (s L : ℕ) (run : ∀ j < L, Merta.c p (s + j) ≠ 0) :
+  L ≤ Merta216.limit p
+Merta216.maximum (p : ℕ) [hp : Fact (Nat.Prime p)] (v : ZMod p) (hv : v ≠ 0) :
+  ∃ M,
+    (∃ a, ∀ j < M, Merta.c p (a + j) = v) ∧
+      (∀ (a L : ℕ), (∀ j < L, Merta.c p (a + j) = v) → L ≤ M) ∧ M ≤ Merta216.limit p
+merta_conjecture_2_16 : MertaStatement216
+'Merta216.cancel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.change_variable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.long_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta216.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'merta_conjecture_2_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Verification216
+replaying Runs
+replaying Density
+replaying Block
+replaying Residue
+replaying Merta
+replaying Statement216
+Final exported theorem merta_conjecture_2_16
+Axioms in export ['Classical.choice', 'Quot.sound', 'propext']
+Export SHA-256 d2708e1da625f267a59787b61de4eafd6f1ba2a0140118a90a5b911028fa4f0c
+checked 19927 declarations
+All checks passed
