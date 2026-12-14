@@ -1,0 +1,12 @@
+{
+  "title": "Merta’s Conjecture 2.15 on inverse Thue–Morse sequences",
+  "field": "Number theory",
+  "added": "2026-12-13",
+  "source": "https://arxiv.org/abs/1810.03533v3",
+  "locator": "§2.4, Conjecture 2.15",
+  "outcome": "Proved",
+  "proof": "solutions/merta-thue-morse-conjecture-2-15/PROOF.md",
+  "verification": "solutions/merta-thue-morse-conjecture-2-15/VERIFICATION.md",
+  "lean": "solutions/merta-thue-morse-conjecture-2-15/lean/Verification.lean",
+  "summary": "For every prime $p \\ge 5$, the inverse digit-sum series has zero coefficients in every residue class from $(p+1)/2$ through $p-2$ modulo $p$."
+}

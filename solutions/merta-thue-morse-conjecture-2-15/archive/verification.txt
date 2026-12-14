@@ -1,0 +1,46 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Build completed successfully (2253 jobs).
+Statement.lean passed with warnings treated as errors
+Merta.lean passed with warnings treated as errors
+Verification.lean passed with warnings treated as errors
+Audit.lean passed with warnings treated as errors
+def MertaStatement : Prop :=
+∀ (p : ℕ),
+  Nat.Prime p →
+    3 < p →
+      have F := PowerSeries.mk fun n => ↑((p.digits n).sum % p);
+      have isInverse := fun Q =>
+        PowerSeries.constantCoeff Q = 0 ∧ PowerSeries.subst Q F = PowerSeries.X ∧ PowerSeries.subst F Q = PowerSeries.X;
+      (∃! Q, isInverse Q) ∧
+        ∀ (Q : PowerSeries (ZMod p)),
+          isInverse Q → ∀ (n i : ℕ), (p + 1) / 2 ≤ i → i ≤ (p + (p - 4)) / 2 → (PowerSeries.coeff (p * n + i)) Q = 0
+def Merta.digit : (p : ℕ) → [hp : Fact (Nat.Prime p)] → ℕ → ZMod p :=
+fun p [Fact (Nat.Prime p)] n => ↑(p.digits n).sum
+def Merta.T : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => PowerSeries.mk (Merta.digit p)
+def Merta.inverse : (p : ℕ) → [hp : Fact (Nat.Prime p)] → PowerSeries (ZMod p) :=
+fun p [Fact (Nat.Prime p)] => (Merta.T p).substInvOfIsUnit ⋯
+def Merta.c : (p : ℕ) → [hp : Fact (Nat.Prime p)] → ℕ → ZMod p :=
+fun p [Fact (Nat.Prime p)] m => (PowerSeries.coeff m) (Merta.inverse p)
+Merta.inverse_zero (p : ℕ) [hp : Fact (Nat.Prime p)] : PowerSeries.constantCoeff (Merta.inverse p) = 0
+Merta.right_inverse (p : ℕ) [hp : Fact (Nat.Prime p)] : PowerSeries.subst (Merta.inverse p) (Merta.T p) = PowerSeries.X
+Merta.left_inverse (p : ℕ) [hp : Fact (Nat.Prime p)] : PowerSeries.subst (Merta.T p) (Merta.inverse p) = PowerSeries.X
+Merta.inverse_unique (p : ℕ) [hp : Fact (Nat.Prime p)] (Q : PowerSeries (ZMod p)) (hQ : PowerSeries.constantCoeff Q = 0)
+  (h : PowerSeries.subst Q (Merta.T p) = PowerSeries.X) : Q = Merta.inverse p
+Merta.conjecture_2_15 (p : ℕ) [hp : Fact (Nat.Prime p)] (h3 : 3 < p) (n i : ℕ) (lo : (p + 1) / 2 ≤ i) (hi : i ≤ p - 2) :
+  Merta.c p (p * n + i) = 0
+merta_conjecture_2_15 : MertaStatement
+'Merta.digit_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta.square_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merta.conjecture_2_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'merta_conjecture_2_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Verification
+replaying Merta
+replaying Statement
+Final exported theorem merta_conjecture_2_15
+Axioms in export ['Classical.choice', 'Quot.sound', 'propext']
+Export SHA-256 170f6c77eafd3e8c3c10cda7d4f13ea4977eb14790b837f6e3eda4778d0b61e6
+checked 16493 declarations
+All checks passed
