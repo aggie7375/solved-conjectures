@@ -1,0 +1,12 @@
+{
+  "title": "Mathar’s Conjecture 13 on four-tile meetings",
+  "field": "Enumerative combinatorics",
+  "added": "2026-12-16",
+  "source": "https://arxiv.org/pdf/1311.6135v1#page=22",
+  "locator": "§4.1, Conjecture 13, equation (37)",
+  "outcome": "Proved",
+  "summary": "Tilings of a fixed $4\\times n$ board by $1\\times4$ bars with exactly three four-tile meetings have generating function $z^8/(1-z-z^5)^2$.",
+  "proof": "solutions/mathar-tilings-conjecture-13/PROOF.md",
+  "verification": "solutions/mathar-tilings-conjecture-13/VERIFICATION.md",
+  "lean": "solutions/mathar-tilings-conjecture-13/lean/Main.lean"
+}

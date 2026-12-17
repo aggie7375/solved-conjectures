@@ -1,0 +1,11 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ℹ [1823/1824] Built Main (1.5s)
+info: Main.lean:222:0: 'Mathar.conjecture13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1824 jobs).
+'Mathar.conjecture13' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Main
+Final exported theorem Mathar.conjecture13
+Axioms in export ['Classical.choice', 'Quot.sound', 'propext']
+Export SHA-256 ff8655e45500ee2b72d22c4183a3832c2cb9e3bdbe79909cc3324187cf75f76f
+checked 9426 declarations
+All checks passed
