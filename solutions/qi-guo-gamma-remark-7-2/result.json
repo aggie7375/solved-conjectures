@@ -1,0 +1,12 @@
+{
+  "title": "Qi and Guo’s second conjecture on a gamma quotient",
+  "field": "Real analysis",
+  "added": "2026-12-17",
+  "source": "https://arxiv.org/pdf/1001.1495v2#page=7",
+  "locator": "Remark 7(2), equation (4.14)",
+  "outcome": "Disproved",
+  "summary": "The proposed strict increase fails because $f_\\tau(8)\\gt f_\\tau(9)$ for every real $\\tau\\ge 2547$.",
+  "proof": "solutions/qi-guo-gamma-remark-7-2/PROOF.md",
+  "verification": "solutions/qi-guo-gamma-remark-7-2/VERIFICATION.md",
+  "lean": "solutions/qi-guo-gamma-remark-7-2/lean/Main.lean"
+}
