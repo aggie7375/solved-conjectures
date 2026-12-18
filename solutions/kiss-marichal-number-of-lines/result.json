@@ -1,0 +1,12 @@
+{
+  "title": "Kiss and Marichal’s conjecture on the number of lines",
+  "field": "Discrete geometry",
+  "added": "2026-12-18",
+  "source": "https://arxiv.org/pdf/2110.06807v2#page=15",
+  "locator": "§6, first open problem, p. 15",
+  "outcome": "Disproved",
+  "summary": "Four points on each coordinate axis force $K_8^*\\ge 9/56\\gt 4/25$, exceeding the proposed constant.",
+  "proof": "solutions/kiss-marichal-number-of-lines/PROOF.md",
+  "verification": "solutions/kiss-marichal-number-of-lines/VERIFICATION.md",
+  "lean": "solutions/kiss-marichal-number-of-lines/lean/Lines.lean"
+}
