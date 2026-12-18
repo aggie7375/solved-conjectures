@@ -1,0 +1,7 @@
+name = "worley"
+defaultTargets = ["Worley", "Cells"]
+[[lean_lib]]
+name = "Worley"
+
+[[lean_lib]]
+name = "Cells"

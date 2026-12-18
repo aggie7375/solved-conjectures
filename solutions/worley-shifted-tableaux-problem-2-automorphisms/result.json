@@ -1,0 +1,12 @@
+{
+  "title": "Worley’s shifted tableau tree — an alternative proof",
+  "field": "Enumerative combinatorics",
+  "added": "2026-12-18",
+  "source": "https://arxiv.org/pdf/2509.25446v3#page=1",
+  "locator": "§1, Problem 2, automorphism assertion",
+  "outcome": "Proved",
+  "summary": "A row-by-row reconstruction proves Walker and Ahmed’s rigidity result for the unlabeled tree of shifted standard Young tableaux.",
+  "proof": "solutions/worley-shifted-tableaux-problem-2-automorphisms/PROOF.md",
+  "verification": "solutions/worley-shifted-tableaux-problem-2-automorphisms/VERIFICATION.md",
+  "lean": "solutions/worley-shifted-tableaux-problem-2-automorphisms/lean/Cells.lean"
+}

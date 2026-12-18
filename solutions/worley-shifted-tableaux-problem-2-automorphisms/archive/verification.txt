@@ -1,0 +1,112 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+7f56fa4b1549ae1157b766e9b15fae81863660256633206947734ec80cc67115  Worley.lean
+fd85bee881b43a31653140143caa232e41e74299221d556d5ba56347f1f3f7be  Cells.lean
+92e3d20fb3b0868c41f8376f220a3248fe6dcd0384abe2cee3f53d6b9d456738  Audit.lean
+ea658830dd1acf1a0af30f053e681210eb9c1bb40b300ba76752c2f449fed1ac  Examples.lean
+ℹ [2/5] Built Worley (531ms)
+info: Worley.lean:427:0: 'Worley.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/5] Built Cells (512ms)
+info: Cells.lean:580:0: 'Worley.history_filling_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cells.lean:581:0: 'Worley.filling_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+Checking Worley.lean with warnings as errors
+'Worley.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cells.lean with warnings as errors
+'Worley.history_filling_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Worley.filling_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit.lean with warnings as errors
+def Worley.Tableau : Type :=
+{ p // Worley.Valid p }
+inductive Worley.Valid : Worley.History → Prop
+number of parameters: 0
+constructors:
+Worley.Valid.empty : Worley.Valid []
+Worley.Valid.add : ∀ {p : Worley.History} {s : Worley.Shape},
+  Worley.Valid p → Worley.Grow (Worley.lastShape p) s → Worley.Valid (s :: p)
+inductive Worley.Grow : Worley.Shape → Worley.Shape → Prop
+number of parameters: 0
+constructors:
+Worley.Grow.start : Worley.Grow [] [1]
+Worley.Grow.top : ∀ {w : Nat} {a : List Nat}, Worley.Grow (w :: a) ((w + 1) :: a)
+Worley.Grow.lower : ∀ {w : Nat} {a b : Worley.Shape},
+  Worley.Grow a b → Worley.width b < w → Worley.Grow (w :: a) (w :: b)
+def Worley.Edge : Worley.Tableau → Worley.Tableau → Prop :=
+fun p q => q.val = Worley.shape q :: p.val
+def Worley.Adj : Worley.Tableau → Worley.Tableau → Prop :=
+fun p q => Worley.Edge p q ∨ Worley.Edge q p
+Worley.rigidity (f : Worley.Tableau → Worley.Tableau) (inj : Function.Injective f) (surj : Function.Surjective f)
+  (adj : ∀ (p q : Worley.Tableau), Worley.Adj (f p) (f q) ↔ Worley.Adj p q) : f = id
+'Worley.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Worley.rowLen : Worley.Shape → Nat → Nat :=
+fun x x_1 => List.brecOn (motive := fun x => Nat → Nat) x Worley.rowLen._f x_1
+def Worley.Cell : Worley.Shape → Nat → Nat → Prop :=
+fun a i j => i ≤ j ∧ j < i + Worley.rowLen a i
+structure Worley.Standard (a : Worley.Shape) (f : Worley.Grid) : Prop
+number of parameters: 2
+fields:
+  Worley.Standard.diagram : Worley.Good a
+  Worley.Standard.support : ∀ (i j : Nat), 0 < f i j ↔ Worley.Cell a i j
+  Worley.Standard.bound : ∀ (i j : Nat), f i j ≤ List.sum a
+  Worley.Standard.onto : ∀ (k : Nat), 0 < k → k ≤ List.sum a → ∃ i j, f i j = k
+  Worley.Standard.unique : ∀ (i j r c : Nat), 0 < f i j → f i j = f r c → i = r ∧ j = c
+  Worley.Standard.row : ∀ (i j : Nat), i ≤ j → Worley.Cell a i (j + 1) → f i j < f i (j + 1)
+  Worley.Standard.col : ∀ (i j : Nat), Worley.Cell a (i + 1) j → f i j < f (i + 1) j
+constructor:
+  Worley.Standard.mk {a : Worley.Shape} {f : Worley.Grid} (diagram : Worley.Good a)
+    (support : ∀ (i j : Nat), 0 < f i j ↔ Worley.Cell a i j) (bound : ∀ (i j : Nat), f i j ≤ List.sum a)
+    (onto : ∀ (k : Nat), 0 < k → k ≤ List.sum a → ∃ i j, f i j = k)
+    (unique : ∀ (i j r c : Nat), 0 < f i j → f i j = f r c → i = r ∧ j = c)
+    (row : ∀ (i j : Nat), i ≤ j → Worley.Cell a i (j + 1) → f i j < f i (j + 1))
+    (col : ∀ (i j : Nat), Worley.Cell a (i + 1) j → f i j < f (i + 1) j) : Worley.Standard a f
+structure Worley.Filling : Type
+number of parameters: 0
+fields:
+  Worley.Filling.diagram : Worley.Shape
+  Worley.Filling.label : Worley.Grid
+  Worley.Filling.ok : Worley.Standard self.diagram self.label
+constructor:
+  Worley.Filling.mk (diagram : Worley.Shape) (label : Worley.Grid) (ok : Worley.Standard diagram label) : Worley.Filling
+def Worley.Cover : Worley.Filling → Worley.Filling → Prop :=
+fun F G => List.sum G.diagram = List.sum F.diagram + 1 ∧ ∀ (i j : Nat), 0 < F.label i j → G.label i j = F.label i j
+def Worley.Neighbors : Worley.Filling → Worley.Filling → Prop :=
+fun F G => Worley.Cover F G ∨ Worley.Cover G F
+def Worley.toFilling : Worley.Tableau → Worley.Filling :=
+fun p => { diagram := Worley.shape p, label := Worley.paint p.val, ok := ⋯ }
+def Worley.toHistory : Worley.Filling → Worley.Tableau :=
+fun F => ⟨Worley.decode F, ⋯⟩
+Worley.history_filling_equivalence :
+  (∀ (p : Worley.Tableau), Worley.toHistory (Worley.toFilling p) = p) ∧
+    (∀ (F : Worley.Filling), Worley.toFilling (Worley.toHistory F) = F) ∧
+      (∀ (p q : Worley.Tableau), Worley.Edge p q ↔ Worley.Cover (Worley.toFilling p) (Worley.toFilling q)) ∧
+        ∀ (F G : Worley.Filling), Worley.Cover F G ↔ Worley.Edge (Worley.toHistory F) (Worley.toHistory G)
+Worley.neighbors_iff (p q : Worley.Tableau) :
+  Worley.Neighbors (Worley.toFilling p) (Worley.toFilling q) ↔ Worley.Adj p q
+Worley.read_neighbors (F G : Worley.Filling) :
+  Worley.Adj (Worley.toHistory F) (Worley.toHistory G) ↔ Worley.Neighbors F G
+Worley.filling_rigidity (f : Worley.Filling → Worley.Filling) (inj : Function.Injective f)
+  (surj : Function.Surjective f) (adj : ∀ (F G : Worley.Filling), Worley.Neighbors (f F) (f G) ↔ Worley.Neighbors F G) :
+  f = id
+'Worley.history_filling_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Worley.neighbors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Worley.read_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Worley.filling_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Examples.lean with warnings as errors
+[[1, 2, 4], [0, 3, 0]]
+[[3, 1], [2, 1], [2], [1]]
+[[1, 2, 3], [0, 4, 0]]
+[[3, 1], [3], [2], [1]]
+replaying Worley
+Module replay passed for Worley
+replaying Cells
+Module replay passed for Cells
+replaying Worley with --fresh
+Fresh kernel replay passed for Worley
+replaying Cells with --fresh
+Fresh kernel replay passed for Cells
+Checking unbounded-neighbor degrees and frozen tails through width 10
+1023
+Checking truncated rooted tree signatures through size 60
+Sizes 0 through 60 shapes 101983 sibling pairs by parent shape 799494
+Largest minimum distinguishing depth 19 attained at [59, 60]
+First depth for each size: [0, 0, 0, 1, 3, 2, 2, 4, 4, 3, 3, 3, 4, 5, 4, 5, 4, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19]
+All checks passed
