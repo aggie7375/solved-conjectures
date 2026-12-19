@@ -1,0 +1,12 @@
+{
+  "title": "França and Brondani’s conjecture for four-level Bethe trees",
+  "field": "Spectral graph theory",
+  "added": "2026-12-18",
+  "source": "https://arxiv.org/pdf/2201.01101v1#page=2",
+  "locator": "§1, Conjecture 1, four-level case, p. 2",
+  "outcome": "Proved",
+  "summary": "Every four-level generalized Bethe tree has exactly four distinct main adjacency eigenvalues.",
+  "proof": "solutions/franca-brondani-four-level-bethe-trees/PROOF.md",
+  "verification": "solutions/franca-brondani-four-level-bethe-trees/VERIFICATION.md",
+  "lean": "solutions/franca-brondani-four-level-bethe-trees/lean/BetheFour.lean"
+}
