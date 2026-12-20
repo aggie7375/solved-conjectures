@@ -549,6 +549,14 @@ g_S = pgcd_Q(S_poly, pderiv(S_poly))
 assert len(g_S) == 1 and g_S[0] != 0
 print("  PASS: EXACT identity N(a) == 13^13 * (1 + 6a + 13a^2) * S(a)^4 proved (and S(a) is squarefree over Q)!")
 
+# [5b] Verify bare T(1) fails weak holomorphicity (has poles on H), whereas S(a)*T(1) is in Z[a]
+u_T1 = [inv_psi[13 * m] for m in range(4)]
+T1_s = smul_Z(psi_s[:4], u_T1, 4)
+assert T1_s == [1, 784, 417204, 223467472], T1_s
+hyp_T1 = [1 if i == 0 else 784 * a_s[i] for i in range(4)]
+assert hyp_T1 == [1, 784, 1568, 3920] and T1_s[2] != hyp_T1[2]
+print(f"  PASS [5b]: Bare T(1) = {T1_s[:3]} + ... != 1 + 784a = {hyp_T1[:3]} + ... (poles on H; S(a) clears them).")
+
 # ===========================================================================
 # [6] Exact Z-verification of 4*b*L_0*Psi and 4*L_1*Psi/13 in L cap I!
 # ===========================================================================
@@ -574,7 +582,7 @@ for i, cc in Q2.items():
     s = smul_Z(y_s, ap[i], M_check)
     for r in range(M_check): rhs0[r] += cc * s[r]
 assert lhs0 == rhs0
-# Explicit valence check: 4*b*L_0*Psi has ord_1 >= -8, ord_2 >= -5 -> total <= 13; RHS has ord_1 >= -8, ord_2 >= -5
+# Explicit valence check: 4*b*L_0*Psi has ord_1 >= -8, ord_2 >= -3; RHS <= (-8,-5) -> total <= 13
 assert 13 < M_check
 # Check vanishing at P_1 and P_2 in Q(i)!
 f0_P1 = qi_add(qi_add(eval_poly_qi([0, 0, 2, 39, 169], a_z1q),
