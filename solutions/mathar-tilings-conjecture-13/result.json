@@ -2,6 +2,7 @@
   "title": "Mathar’s Conjecture 13 on four-tile meetings",
   "field": "Enumerative combinatorics",
   "added": "2026-12-16",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/pdf/1311.6135v1#page=22",
   "locator": "§4.1, Conjecture 13, equation (37)",
   "outcome": "Proved",

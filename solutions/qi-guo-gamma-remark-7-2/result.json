@@ -2,6 +2,7 @@
   "title": "Qi and Guo’s second conjecture on a gamma quotient",
   "field": "Real analysis",
   "added": "2026-12-17",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/pdf/1001.1495v2#page=7",
   "locator": "Remark 7(2), equation (4.14)",
   "outcome": "Disproved",

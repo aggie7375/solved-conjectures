@@ -2,6 +2,7 @@
   "title": "Merta’s Conjecture 2.15 on inverse Thue–Morse sequences",
   "field": "Number theory",
   "added": "2026-12-13",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/abs/1810.03533v3",
   "locator": "§2.4, Conjecture 2.15",
   "outcome": "Proved",

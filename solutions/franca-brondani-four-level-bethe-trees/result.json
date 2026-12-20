@@ -2,6 +2,7 @@
   "title": "França and Brondani’s conjecture for four-level Bethe trees",
   "field": "Spectral graph theory",
   "added": "2026-12-18",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/pdf/2201.01101v1#page=2",
   "locator": "§1, Conjecture 1, four-level case, p. 2",
   "outcome": "Proved",

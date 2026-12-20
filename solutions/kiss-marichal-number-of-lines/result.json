@@ -2,6 +2,7 @@
   "title": "Kiss and Marichal’s conjecture on the number of lines",
   "field": "Discrete geometry",
   "added": "2026-12-18",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/pdf/2110.06807v2#page=15",
   "locator": "§6, first open problem, p. 15",
   "outcome": "Disproved",

@@ -14,6 +14,7 @@ FIELDS = {
     "title",
     "field",
     "added",
+    "solver_model",
     "source",
     "locator",
     "outcome",
@@ -44,6 +45,7 @@ def create(slug):
         "title": "TODO",
         "field": "TODO",
         "added": date.today().isoformat(),
+        "solver_model": "TODO",
         "source": "TODO",
         "locator": "TODO",
         "outcome": "TODO",
@@ -168,7 +170,7 @@ def render():
         if item["lean"]:
             links.append(f"[Lean]({item['lean']})")
         lines.append(
-            f"| {item['added']} | [{item['title']}]({item['page']}) "
+            f"| {item['added']}<br>{item['solver_model']} | [{item['title']}]({item['page']}) "
             f"· [{item['locator']}]({item['source']}) | {item['field']} "
             f"| **{item['outcome']}** · {item['summary']} | {' · '.join(links)} |"
         )

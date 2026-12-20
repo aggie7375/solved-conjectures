@@ -2,6 +2,7 @@
   "title": "Worley’s shifted tableau tree — an alternative proof",
   "field": "Enumerative combinatorics",
   "added": "2026-12-18",
+  "solver_model": "GPT-6.3 Astra",
   "source": "https://arxiv.org/pdf/2509.25446v3#page=1",
   "locator": "§1, Problem 2, automorphism assertion",
   "outcome": "Proved",

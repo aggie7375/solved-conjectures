@@ -36,7 +36,7 @@ solutions/<slug>/
 | `README.md` | Title, original authors and citation, versioned source link and locator, exact statement, answer, key idea, credits, relevant prior work and links to the proof and checks. Distinguish the proposers from the solvers. Describe AI assistance accurately. |
 | `PROOF.md` | Self-contained argument or explicit counterexample. Justify each essential step, cite dependencies and explain any computation needed for the conclusion. |
 | `VERIFICATION.md` | Scope of each check, reviewer or tool, versions, working directory, commands, observed results and limitations. Report only checks that actually ran. |
-| `result.json` | Catalog metadata. Use the date first added to this collection in YYYY-MM-DD format, a stable HTTPS source URL, a precise locator, a field, a one-sentence summary and exactly `Proved` or `Disproved`. Use repository-relative paths for proof, verification and optional Lean source. Leave `lean` as JSON `null` when absent. |
+| `result.json` | Catalog metadata. Use the date first added to this collection in YYYY-MM-DD format, a stable HTTPS source URL, a precise locator, a field, a one-sentence summary and exactly `Proved` or `Disproved`. Set `solver_model` to the exact name and version of the model that produced the solution, not a model that only reviewed or published it. If unconfirmed, ask before publishing. Use repository-relative paths for proof, verification and optional Lean source. Leave `lean` as JSON `null` when absent. |
 
 In `result.json`, set `proof` to `solutions/<slug>/PROOF.md` and `verification` to `solutions/<slug>/VERIFICATION.md`. Use the actual slug. Keep the source and locator stable across corrections. Match the metadata to the published statement.
 
