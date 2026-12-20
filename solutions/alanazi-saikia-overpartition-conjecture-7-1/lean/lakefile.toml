@@ -1,0 +1,10 @@
+name = "p132-lean"
+version = "0.1.0"
+defaultTargets = ["P132"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "P132"

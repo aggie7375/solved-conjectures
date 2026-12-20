@@ -1,0 +1,13 @@
+{
+  "title": "Alanazi and Saikia’s Conjecture 7.1 on restricted overpartitions",
+  "field": "Number theory",
+  "added": "2026-12-20",
+  "solver_model": "Gemini 4 Helium",
+  "source": "https://arxiv.org/abs/2612.27900v1",
+  "locator": "Section 7, Conjecture 7.1",
+  "outcome": "Proved",
+  "summary": "For every integer $k\\ge 1$ and $n\\ge 0$, the restricted overpartition count $\\overline{P}_{13,2}(4\\cdot 13^k(n+1)-1)$ is divisible by $13^k$.",
+  "proof": "solutions/alanazi-saikia-overpartition-conjecture-7-1/PROOF.md",
+  "verification": "solutions/alanazi-saikia-overpartition-conjecture-7-1/VERIFICATION.md",
+  "lean": "solutions/alanazi-saikia-overpartition-conjecture-7-1/lean/P132/Main.lean"
+}
